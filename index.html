@@ -255,11 +255,14 @@ footer a{color:var(--muted)}
     <li>Your Paper settings carry over</li>
    </ul>
    <p class="fine" style="margin-bottom:10px">Get notified when Live opens:</p>
-   <form class="wl" data-waitlist method="POST" action="">
+   <form class="wl" data-waitlist method="POST" action="https://formsubmit.co/taterman2025@gmail.com">
+    <input type="hidden" name="_subject" value="Quant Pro Live — New waitlist signup">
+    <input type="hidden" name="_template" value="table">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
     <input type="email" name="email" required placeholder="you@email.com" aria-label="Email address">
     <button class="btn btn-ghost" type="submit">Notify me</button>
    </form>
-   <p class="fine" data-wl-msg style="margin-top:8px"></p>
+   <p class="fine" data-wl-msg style="margin-top:8px">Your email will be sent to our waitlist inbox using FormSubmit. You’ll only be contacted about the Quant Pro Live launch.</p>
   </div>
  </div>
 </div></section>
@@ -300,7 +303,7 @@ const SITE={
  sizeMb:"1.1",
  sha256:"b4ea06222e87ee4410a10e3639462b3d25927ec641c4055bea4b990ad1bd05cd",
  virusTotalUrl:"https://www.virustotal.com/gui/file/b4ea06222e87ee4410a10e3639462b3d25927ec641c4055bea4b990ad1bd05cd/detection",    // VirusTotal result for exact published asset
- waitlistAction:""    // free form endpoint (Formspree/Tally/etc.) for the Live waitlist
+ waitlistAction:""    // legacy setting; live signup uses the form action above
 };
 document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
 const ready=!!SITE.downloadUrl;
@@ -315,13 +318,7 @@ document.querySelectorAll('[data-file]').forEach(e=>e.textContent=SITE.fileName)
 if(SITE.sha256)document.querySelectorAll('[data-sha]').forEach(e=>e.textContent=SITE.sha256);
 if(SITE.virusTotalUrl)document.querySelectorAll('[data-vt]').forEach(e=>e.href=SITE.virusTotalUrl);
 else document.querySelectorAll('[data-vt-wrap]').forEach(e=>e.textContent='An independent VirusTotal scan of the exact file is linked here with each release.');
-const f=document.querySelector('[data-waitlist]'),msg=document.querySelector('[data-wl-msg]');
-f.addEventListener('submit',async ev=>{ev.preventDefault();
- if(!SITE.waitlistAction){msg.textContent='The waitlist opens soon. Check back shortly.';return;}
- try{const r=await fetch(SITE.waitlistAction,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)});
-  msg.textContent=r.ok?"You're on the list. We'll email you once, when Live opens.":'Something went wrong. Please try again.';if(r.ok)f.reset();}
- catch{msg.textContent='Something went wrong. Please try again.';}
-});
+
 </script>
 </body>
 </html>
