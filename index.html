@@ -294,12 +294,12 @@ footer a{color:var(--muted)}
 <script>
 /* ---- Fill these in when the release is published (everything else updates by itself) ---- */
 const SITE={
- downloadUrl:"",      // e.g. GitHub Release asset link to QuantPro-Paper-1.1.0.zip
+ downloadUrl:"https://github.com/taterman92/Quant-Pro/releases/download/V1.1.0/QuantPro-Paper-1.1.0.zip",      // official GitHub Release asset
  fileName:"QuantPro-Paper-1.1.0.zip",
  version:"1.1.0",
  sizeMb:"1.1",
  sha256:"b4ea06222e87ee4410a10e3639462b3d25927ec641c4055bea4b990ad1bd05cd",
- virusTotalUrl:"",    // VirusTotal result page for the zip
+ virusTotalUrl:"https://www.virustotal.com/gui/file/b4ea06222e87ee4410a10e3639462b3d25927ec641c4055bea4b990ad1bd05cd/detection",    // VirusTotal result for exact published asset
  waitlistAction:""    // free form endpoint (Formspree/Tally/etc.) for the Live waitlist
 };
 document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
