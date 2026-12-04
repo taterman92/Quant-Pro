@@ -2,7 +2,7 @@
 
 **Solana paper trading, powered by four independent strategy engines.**
 
-[Website](https://taterman92.github.io/Quant-Pro/) · [Download Paper v1.1.0](https://github.com/taterman92/Quant-Pro/releases/download/V1.1.0/QuantPro-Paper-1.1.0.zip) · [Support on X](https://x.com/BehemothRapsody)
+[Website](https://taterman92.github.io/Quant-Pro/) · [Download Paper v1.2.2](https://github.com/taterman92/Quant-Pro/releases/download/V1.2.2/QuantPro-Paper-1.2.2.zip) · [Support on X](https://x.com/BehemothRapsody)
 
 Quant Pro Paper is a free Windows application for exploring automated Solana token trading with **simulated orders using live market data**. It runs locally on your PC. **The Paper edition does not require a wallet or private key and cannot place real trades.**
 
@@ -81,7 +81,7 @@ Configuration for Helius, Jupiter, Birdeye, and PumpPortal, including free-plan 
 
 ## Download
 
-**[Download QuantPro-Paper-1.1.0.zip](https://github.com/taterman92/Quant-Pro/releases/download/V1.1.0/QuantPro-Paper-1.1.0.zip)**
+**[Download QuantPro-Paper-1.2.2.zip](https://github.com/taterman92/Quant-Pro/releases/download/V1.2.2/QuantPro-Paper-1.2.2.zip)**
 
 This is the official release asset. Download the release ZIP rather than GitHub's automatically generated **Source code (zip)** archive (the repository contains the website, not the paper-trading application).
 
@@ -107,25 +107,25 @@ Keep the app running and your PC awake while you want it to monitor markets. If 
 
 ## Verify your download
 
-For **QuantPro-Paper-1.1.0.zip** (release tag **`V1.1.0`**), the published SHA-256 is:
+For **QuantPro-Paper-1.2.2.zip** (release tag **`V1.2.2`**), the published SHA-256 is:
 
 ```text
-b4ea06222e87ee4410a10e3639462b3d25927ec641c4055bea4b990ad1bd05cd
+b4d56ff1d039bf94c4ee0ca6b8ab53b18aaea66c1d2cca16ffba20c12c5a23b3
 ```
 
 In PowerShell, run:
 
 ```powershell
-Get-FileHash "$env:USERPROFILE\Downloads\QuantPro-Paper-1.1.0.zip" -Algorithm SHA256
+Get-FileHash "$env:USERPROFILE\Downloads\QuantPro-Paper-1.2.2.zip" -Algorithm SHA256
 ```
 
 Compare the hash exactly with the value above. If it differs, **do not run the file**.
 
-[View the VirusTotal report for this SHA-256](https://www.virustotal.com/gui/file/b4ea06222e87ee4410a10e3639462b3d25927ec641c4055bea4b990ad1bd05cd/detection). The report showed 0/64 detections when checked for this release; scanner assessments can change and no scan guarantees that software is safe.
+[View the VirusTotal report for this SHA-256](https://www.virustotal.com/gui/file/b4d56ff1d039bf94c4ee0ca6b8ab53b18aaea66c1d2cca16ffba20c12c5a23b3/detection). The report showed 0/64 detections when checked for this release; scanner assessments can change and no scan guarantees that software is safe.
 
 ## Free Paper vs future Live edition
 
-**Quant Pro Paper v1.1.0** simulates trading and does not need wallet credentials. A separate **Quant Pro Live** product is planned; it is **not included** in this download. You can join the Live launch-interest list on the [website](https://taterman92.github.io/Quant-Pro/).
+**Quant Pro Paper v1.2.2** simulates trading and does not need wallet credentials. A separate **Quant Pro Live** product is planned; it is **not included** in this download. You can join the Live launch-interest list on the [website](https://taterman92.github.io/Quant-Pro/).
 
 ## Support and bug reports
 
