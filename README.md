@@ -21,7 +21,63 @@ Quant Pro Paper is a free Windows application for exploring automated Solana tok
 | **Paper Trading** | Displays simulated positions, trades and strategy results |
 | **Risk & Strategy Settings** | Provides controls for entries, sizing, exits and risk limits |
 
-The screenshots shown on the product website are illustrative. Strategies and available data depend on the services you configure and current market conditions.
+Feature availability and strategy behavior depend on the app configuration and market-data access. The paper-trading screenshots below are from the application UI; they are not proof of live execution or profitability.
+
+## App screenshots
+
+The following screens illustrate Quant Pro Paper's interface. **Images will appear here after the screenshot files are added to `assets/screenshots/`.** Until then, the descriptions identify each view.
+
+### Dashboard
+
+Main overview with the four engines, paper-mode indicator, SOL/USD chart, position table, activity, P&L summaries, recent trades, and Start / Sleep / All Kill controls.
+
+<!-- Add assets/screenshots/dashboard.png, then uncomment:
+![Quant Pro Paper dashboard](assets/screenshots/dashboard.png)
+-->
+
+### Paper Trading
+
+A separate view for recent simulated trades, strategy breakdowns, and win/loss statistics. The captured sample shows SNIPER entries; it does **not** verify that all other engines are producing paper trades.
+
+<!-- Add assets/screenshots/paper-trading.png, then uncomment:
+![Quant Pro Paper Trading view](assets/screenshots/paper-trading.png)
+-->
+
+### Discovery
+
+Engine-by-engine status, signals, pass/block reasons, and adaptive-state monitoring.
+
+<!-- Add assets/screenshots/discovery.png, then uncomment:
+![Quant Pro Discovery view](assets/screenshots/discovery.png)
+-->
+
+### Wallet Copy and Wallet Finder
+
+Manage monitored wallet addresses, inspect copy settings and status, and view the wallet finder's research and vetting display. Wallet tracking and a simulated copy fill are distinct operations; these screenshots do not prove that copy-trading orders are being simulated.
+
+<!-- Add assets/screenshots/wallet-copy.png, then uncomment:
+![Quant Pro Wallet Copy view](assets/screenshots/wallet-copy.png)
+-->
+
+<!-- Add assets/screenshots/wallet-finder.png, then uncomment:
+![Quant Pro Wallet Finder view](assets/screenshots/wallet-finder.png)
+-->
+
+### Dev Snipe
+
+Add watched deployer wallets, enable or disable tracking, and inspect detected launches. Monitoring a deployer does not by itself prove a simulated order was placed.
+
+<!-- Add assets/screenshots/dev-snipe.png, then uncomment:
+![Quant Pro Dev Snipe view](assets/screenshots/dev-snipe.png)
+-->
+
+### API Settings
+
+Configuration for Helius, Jupiter, Birdeye, and PumpPortal, including free-plan options where supported. **Never include populated API keys in screenshots or bug reports.**
+
+<!-- Add assets/screenshots/settings.png, then uncomment:
+![Quant Pro API Settings](assets/screenshots/settings.png)
+-->
 
 ## Download
 
