@@ -3,323 +3,190 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quant Pro: Solana trading bot you run on your own PC</title>
-<meta name="description" content="Quant Pro Paper is a free Solana memecoin trading bot that paper-trades on live market data, on your own computer. It never asks for a private key.">
+<title>Quant Pro</title>
+<meta name="claude:search" content="Website for Quant Pro, a Solana memecoin trading bot that runs on a Windows PC. An animated robot named Quantix greets visitors, and tabs explain each feature: strategies, strategy builder, Brain, Dev Snipe, wallet copy, perp practice desk, rug checks, rent sweeper and report card. Includes running costs, versions and help. Dark, neon and futuristic.">
+<meta property="og:title" content="Quant Pro: a Solana trading bot with a brain"><meta property="og:image" content="https://taterman92.github.io/Quant-Pro/share.jpg"><meta property="og:description" content="Four engines, 37 strategies and a build-your-own builder, right on your PC."><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Quant Pro is a Solana trading bot with a brain. It runs on your own PC, with four engines, 37 built-in strategies and a no-code strategy builder.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310091b'/%3E%3Ccircle cx='30' cy='30' r='15' fill='none' stroke='%23c13cff' stroke-width='6'/%3E%3Cpath d='M38 38l11 11' stroke='%2303e6e6' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600;700&display=swap">
 <style>
-:root{--bg:#08040e;--panel:#10091b;--panel2:#160c25;--line:#2d1846;--line2:#4a2370;--violet:#b927ff;--pink:#e000ff;--cyan:#03e6e6;--green:#1aff70;--text:#f1eafb;--muted:#b4a9c4;--dim:#8a7d9c;--r:18px}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 500px at 80% -10%,#3b0f5e66,transparent 70%),radial-gradient(700px 500px at -10% 30%,#0b3b4a44,transparent 70%)}
-a{color:var(--cyan);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
-nav{position:sticky;top:0;z-index:10;background:#08040ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.3px;color:var(--text)}
-.brand:hover{text-decoration:none}
-.brand b{background:linear-gradient(90deg,#c13cff,#03e6e6);-webkit-background-clip:text;background-clip:text;color:transparent}
-nav .links{display:flex;gap:22px;margin-left:auto;font-size:15px}
-nav .links a{color:var(--muted)}
-nav .links a:hover{color:var(--text);text-decoration:none}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:12px;font-weight:700;font-size:16px;border:1px solid transparent;cursor:pointer;transition:transform .12s,box-shadow .12s}
-.btn:hover{text-decoration:none;transform:translateY(-1px)}
-.btn-main{background:linear-gradient(90deg,#a321f0,#e000ff);color:#fff;box-shadow:0 8px 30px #b927ff55}
-.btn-ghost{border-color:var(--line2);color:var(--text);background:#ffffff08}
-.btn[aria-disabled=true]{background:#2a1a3c;box-shadow:none;color:var(--muted);cursor:default;transform:none}
-.btn-sm{padding:9px 16px;font-size:14px}
-header.hero{padding:84px 0 56px}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-.pill{display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border:1px solid var(--line2);border-radius:99px;font-size:13px;color:var(--muted);background:#ffffff06}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
-h1{font-size:52px;line-height:1.08;letter-spacing:-1px;margin:18px 0 18px;font-weight:800}
-h1 em{font-style:normal;background:linear-gradient(90deg,#c13cff,#03e6e6);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:19px;color:var(--muted);max-width:560px}
-.cta{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 14px}
-.fine{font-size:13px;color:var(--dim)}
-.checks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:14px;color:var(--muted)}
-.checks span:before{content:"✓";color:var(--green);font-weight:800;margin-right:7px}
-.shot{border:1px solid var(--line2);border-radius:20px;background:linear-gradient(180deg,#160c25,#0c0614);padding:16px;box-shadow:0 30px 80px #000a,0 0 0 1px #ffffff08 inset}
-.shot .bar{display:flex;gap:8px;align-items:center;margin-bottom:14px}
-.shot .bar i{width:10px;height:10px;border-radius:50%;background:#2d1846}
-.shot .bar span{margin-left:auto;font-size:11px;font-weight:700;color:#ffd166;border:1px solid #ffd16655;border-radius:99px;padding:3px 9px}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.tile{background:#0d0717;border:1px solid var(--line);border-radius:12px;padding:12px}
-.tile small{display:block;font-size:10px;letter-spacing:1px;color:var(--dim);font-weight:700}
-.tile b{font-size:18px}
-.engines-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
-.engines-mini div{font-size:11px;font-weight:700;text-align:center;padding:8px 4px;border-radius:10px;background:#0d0717;border:1px solid var(--line)}
-.engines-mini div:after{content:"ON";display:block;margin:4px auto 0;width:34px;border-radius:6px;background:#1aff7022;color:var(--green);font-size:10px}
-.feed{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:#0d0717;font-size:12px}
-.feed div{display:grid;grid-template-columns:56px 1fr 70px 60px;padding:8px 12px;border-top:1px solid var(--line);color:var(--muted)}
-.feed div:first-child{border-top:0;color:var(--dim);font-size:10px;font-weight:700;letter-spacing:.8px}
-.up{color:var(--green)!important}.dn{color:#ff5c7a!important}
-section{padding:72px 0;border-top:1px solid #ffffff0a}
-.kicker{font-size:13px;letter-spacing:2px;font-weight:800;color:var(--cyan);text-transform:uppercase}
-h2{font-size:36px;line-height:1.15;letter-spacing:-.5px;margin:10px 0 14px}
-.sub{color:var(--muted);max-width:680px;font-size:17px}
-.grid{display:grid;gap:18px;margin-top:36px}
-.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
-.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:24px}
-.card h3{font-size:18px;margin:12px 0 8px}
-.card p,.card li{color:var(--muted);font-size:15px}
-.card ul{padding-left:18px;margin-top:8px}
-.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#b927ff1f;border:1px solid #b927ff44}
-.ico svg{width:22px;height:22px;stroke:var(--violet);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.steps{counter-reset:s}
-.step{position:relative;padding-left:62px}
-.step:before{counter-increment:s;content:counter(s);position:absolute;left:24px;top:24px;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#a321f0,#e000ff);display:grid;place-items:center;font-weight:800;font-size:14px}
-.step{padding-left:64px}
-.trust .card{border-color:#03e6e633}
-.trust .ico{background:#03e6e614;border-color:#03e6e644}.trust .ico svg{stroke:var(--cyan)}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:10px 12px;border-top:1px solid var(--line)}
-th{color:var(--dim);font-size:12px;letter-spacing:1px;text-transform:uppercase}
-td{color:var(--muted)}td:first-child{color:var(--text);white-space:nowrap}
-code,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px}
-.verify{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
-.hash{word-break:break-all;background:#0d0717;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text)}
-.plans .card{display:flex;flex-direction:column}
-.plans .price{font-size:34px;font-weight:800;margin:8px 0}
-.plans .price small{font-size:15px;color:var(--dim);font-weight:600}
-.plans ul{list-style:none;padding:0;margin:14px 0 22px}
-.plans li{padding:6px 0 6px 26px;position:relative}
-.plans li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
-.plans li.no:before{content:"–";color:var(--dim)}
-.plans .card .btn{margin-top:auto;justify-content:center}
-.featured{border-color:#b927ff88!important;box-shadow:0 0 0 1px #b927ff55,0 20px 60px #b927ff22}
-.tag{display:inline-block;align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:1px;padding:4px 9px;border-radius:99px;background:#1aff7022;color:var(--green)}
-.tag.soon{background:#ffd16622;color:#ffd166}
-form.wl{display:flex;gap:10px;margin-top:6px}
-form.wl input{flex:1;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:#0d0717;color:var(--text);font-size:15px}
-details{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:18px 22px;margin-top:12px}
-summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none;display:flex;justify-content:space-between}
-summary:after{content:"+";color:var(--violet);font-size:22px;line-height:1}
-details[open] summary:after{content:"–"}
-details p,details li{color:var(--muted);margin-top:10px;font-size:15px}
-details ul{padding-left:20px}
-.risk{background:#ff395810;border:1px solid #ff395844;border-radius:var(--r);padding:24px 26px;color:#e9c9d2;font-size:14px}
-.risk b{color:#fff}
-footer{padding:40px 0 60px;color:var(--dim);font-size:14px;border-top:1px solid #ffffff0a}
-footer .wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
-footer .links{margin-left:auto;display:flex;gap:18px}
-footer a{color:var(--muted)}
-@media (max-width:960px){.hero .wrap,.verify{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}.g3,.g2{grid-template-columns:1fr}h1{font-size:40px}nav .links{display:none}.nav-dl{margin-left:auto}}
-@media (max-width:560px){.g4{grid-template-columns:1fr}h1{font-size:34px}h2{font-size:28px}.tiles{grid-template-columns:1fr 1fr}form.wl{flex-direction:column}}
+:root{color-scheme:dark;--bg:#07040d;--deep:#0d0719;--panel:#130b22;--line:#33204f;--ink:#f3edff;--mut:#b9add0;--vio:#b44cff;--cy:#1fe9f0;--gr:#36f59a;--rd:#ff5f7e;--sn:#1fe9f0;--dg:#ff5fa2;--it:#5aa9ff;--cp:#ffc83d}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big,.brand,.tab{font-family:"Chakra Petch",Inter,sans-serif;font-weight:700;line-height:1.08}
+h2{font-size:clamp(30px,4.4vw,48px);text-wrap:balance}h3{font-size:clamp(24px,2.8vw,34px)}
+p{color:var(--mut);max-width:62ch}img{max-width:100%;height:auto;display:block}a{color:var(--cy)}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}section{padding:clamp(56px,8vw,110px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;font:700 16px Inter,sans-serif;color:var(--ink);text-decoration:none;border:1px solid var(--vio);background:#b44cff1c;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);cursor:pointer}
+.btn.hot{background:var(--vio);color:#0b0415}.btn:hover{filter:brightness(1.18)}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px}html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<style>
+nav{position:sticky;top:0;z-index:20;background:#07040de8;border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:26px;height:68px}
+.brand{font-size:22px;color:var(--ink);text-decoration:none;font-style:italic;margin-right:auto;white-space:nowrap}
+nav .l{color:var(--mut);text-decoration:none;font-size:15px;padding:12px 0}nav .l:hover{color:var(--ink)}
+nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media(max-width:820px){nav .l{display:none}}
+</style>
+<nav><div class="w"><a class="brand" href="#top">QUANT PRO</a><a class="l" href="#features">Features</a><a class="l" href="#engines">Engines</a><a class="l" href="#costs">Costs</a><a class="l" href="#help">Help</a><a class="l" href="https://x.com/BehemothRapsody" target="_blank" rel="noopener">X</a><a class="btn hot" href="#versions">Get Quant Pro</a></div></nav>
 
-<nav><div class="wrap">
- <a class="brand" href="#top" aria-label="Quant Pro home">
-  <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c13cff"/><stop offset="1" stop-color="#6a14a8"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="#10091b" stroke="#2d1846"/><circle cx="30" cy="30" r="15" fill="none" stroke="url(#lg)" stroke-width="6"/><path d="M38 38l11 11" stroke="#03e6e6" stroke-width="7" stroke-linecap="round"/></svg>
-  <span>QUANT <b>PRO</b></span>
- </a>
- <div class="links"><a href="#engines">Engines</a><a href="#how">How it works</a><a href="#safety">Safety</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
- <a class="btn btn-main btn-sm nav-dl" data-download href="#download">Download free</a>
-</div></nav>
-
-<header class="hero" id="top"><div class="wrap">
- <div>
-  <span class="pill"><i></i>Quant Pro Paper is free</span>
-  <h1>An autonomous Solana trading bot that runs <em>on your own PC.</em></h1>
-  <p class="lead">Quant Pro scans new and trending Solana memecoins with four engines and trades them on live market data. Start in paper mode: every trade is simulated, so you can see how it behaves before anything is at stake.</p>
-  <div class="cta">
-   <a class="btn btn-main" data-download href="#download"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg><span data-dl-label>Download Quant Pro Paper</span></a>
-   <a class="btn btn-ghost" href="#safety">How it stays safe</a>
-  </div>
-  <p class="fine" data-dl-meta>Windows 10/11 · free · no account needed</p>
-  <div class="checks"><span>Never asks for a private key</span><span>No tracking</span><span>Uses free API keys</span><span>Your data stays on your PC</span></div>
- </div>
- <div class="shot" role="img" aria-label="Illustration of the Quant Pro dashboard in paper mode">
-  <div class="bar"><i></i><i></i><i></i><span>PAPER MODE</span></div>
-  <div class="engines-mini"><div>SNIPER</div><div>DEGEN</div><div>INTEL</div><div>COPY</div></div>
-  <div class="tiles">
-   <div class="tile"><small>PAPER BALANCE</small><b>1.00 SOL</b></div>
-   <div class="tile"><small>OPEN</small><b>2 / 3</b></div>
-   <div class="tile"><small>MODE</small><b style="color:#ffd166">Simulated</b></div>
-  </div>
-  <div class="feed">
-   <div><span>TIME</span><span>ENGINE · SIGNAL</span><span>ACTION</span><span>RESULT</span></div>
-   <div><span>21:42</span><span>Degen · Ignition</span><span>Paper buy</span><span>open</span></div>
-   <div><span>21:37</span><span>Sniper · Second Wave</span><span>Paper sell</span><span class="up">win</span></div>
-   <div><span>21:31</span><span>Intel · Regime Shift</span><span>Paper sell</span><span class="dn">loss</span></div>
-   <div><span>21:24</span><span>Degen · LP not locked</span><span>Skipped</span><span>–</span></div>
-  </div>
-  <p class="fine" style="margin-top:10px">Illustration of the dashboard. Not real results.</p>
- </div>
+<style>
+.hero{position:relative;padding:0;overflow:hidden;background:radial-gradient(60% 70% at 72% 45%,#4b1a86 0,#1d0b38 45%,transparent 75%),linear-gradient(#07040d,#0d0719)}
+.hero::after{content:"";position:absolute;inset:62% -30% -30%;background:repeating-linear-gradient(90deg,#b44cff40 0 1px,transparent 1px 80px),repeating-linear-gradient(#b44cff40 0 1px,transparent 1px 56px);transform:perspective(420px) rotateX(58deg);transform-origin:top;-webkit-mask:linear-gradient(transparent,#000 35%);mask:linear-gradient(transparent,#000 35%)}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.hero .w{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:12px;min-height:min(760px,88vh)}
+h1{font-size:clamp(38px,5.6vw,72px);text-wrap:balance}
+.hero p{font-size:clamp(17px,1.5vw,20px);margin:20px 0 28px;color:#d6caec;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.bot{position:relative}.bot svg{display:block;width:100%;max-height:660px;cursor:pointer;overflow:visible}
+.say{position:absolute;left:4%;bottom:5%;background:#0d0719ee;border:1px solid var(--cy);padding:10px 16px;color:var(--ink);font-weight:600;font-size:15px;max-width:290px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.rig{animation:float 5s ease-in-out infinite}.hd{transform-origin:645px 500px;animation:look 9s ease-in-out infinite}.ar{transform-origin:398px 597px;animation:thumb 6s ease-in-out infinite}
+.eye{fill:#c9fdff;animation:blink 5.5s infinite;transform-origin:640px 360px}.bot[data-e] .eye{display:none}.alt{display:none;fill:#ffb3dc}.bot[data-e=love] .love,.bot[data-e=cash] .cash,.bot[data-e=happy] .happy{display:block}.cash{fill:#7dffb8;font:700 118px Inter,sans-serif;text-anchor:middle}.happy{fill:#c9fdff}
+.ring{fill:none;stroke-width:5;transform-origin:604px 1050px}.r1{stroke:var(--cy);stroke-dasharray:260 90;animation:dash 9s linear infinite}.r2{stroke:var(--vio);stroke-dasharray:420 60;animation:dash 13s linear infinite reverse}
+@keyframes float{50%{transform:translateY(-22px)}}@keyframes look{0%,55%,100%{transform:none}65%,80%{transform:rotate(-5deg)}88%{transform:rotate(4deg)}}@keyframes thumb{0%,70%,100%{transform:none}78%,90%{transform:rotate(-14deg)}84%{transform:rotate(6deg)}}@keyframes blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.08)}}@keyframes dash{to{stroke-dashoffset:-1400}}
+.stats{position:relative;z-index:2;background:#0b0615;border-block:1px solid var(--line)}
+.stats .w{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-block:26px}.stats b{display:block;font:700 clamp(28px,3.6vw,46px)/1 "Chakra Petch",sans-serif;font-variant-numeric:tabular-nums}.stats span{color:var(--mut);font-size:14px}
+@media(max-width:820px){.hero .w{grid-template-columns:1fr;min-height:0;padding-top:44px}.bot{max-width:460px;margin:0 auto;width:100%}.stats .w{grid-template-columns:1fr 1fr}}
+</style>
+<header class="hero" id="top"><canvas id="sky" aria-hidden="true"></canvas><div class="w">
+<div><h1>A Solana trading bot with a brain</h1><p>Quant Pro hunts memecoins day and night, right from your own PC. It buys the setups you pick, handles the exits and learns from every trade.</p><div class="cta"><a class="btn hot" href="#features">See what it can do</a><a class="btn" href="#help">I'm new to crypto</a></div></div>
+<div class="bot" id="bot"><svg viewBox="40 -30 1130 1180" role="button" tabindex="0" aria-label="Quantix, the Quant Pro robot. Press to make him react.">
+<ellipse cx="604" cy="1050" rx="450" ry="74" fill="#b44cff22"/><ellipse class="ring r2" cx="604" cy="1050" rx="450" ry="74"/><ellipse class="ring r1" cx="604" cy="1050" rx="350" ry="52"/>
+<g class="rig"><image href="body.webp" x="60" y="420" width="980" height="650"/><g class="ar"><image href="arm.webp" x="245" y="415" width="170" height="255"/></g>
+<g class="hd"><image href="head.webp" x="300" y="20" width="580" height="500"/><g class="eye"><ellipse cx="562" cy="354" rx="35" ry="45"/><ellipse cx="713" cy="364" rx="29" ry="37"/></g>
+<g class="alt love"><path d="M562 398C492 354 516 304 562 338C608 304 632 354 562 398Z"/><path d="M713 400C656 364 675 323 713 351C751 323 770 364 713 400Z"/></g><g class="alt cash"><text x="562" y="396">$</text><text x="713" y="400">$</text></g><g class="alt happy"><path d="M502 362Q560 292 622 376Q558 344 502 362Z"/><path d="M664 371Q711 313 762 382Q710 356 664 371Z"/></g></g></g></svg><div class="say" id="say" aria-live="polite">I'm Quantix. Tap me.</div></div>
 </div></header>
+<div class="stats"><div class="w"><div><b>4</b><span>engines hunting at once</span></div><div><b>37</b><span>strategies built in</span></div><div><b>55</b><span>filters to build your own</span></div><div><b>29,712</b><span>trades the Brain studied in 14 days: 28,539 paper and 1,173 real</span></div></div></div>
 
-<section id="engines"><div class="wrap">
- <div class="kicker">Four engines</div>
- <h2>Different strategies for different kinds of coins</h2>
- <p class="sub">Each engine looks for its own kind of setup and has its own exits: stop loss, take profit, trailing stop and time limits. You decide which engines run and how big each trade is.</p>
- <div class="grid g4">
-  <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div><h3>Sniper</h3><p>Brand-new pump.fun launches. Second Wave waits for the first dump and buys the bounce off a higher low; Whale Dip and dev-based rules add more setups. Serial rug devs get blacklisted automatically.</p></div>
-  <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 2 3-3z"/></svg></div><h3>Degen</h3><p>Fresh pools with real momentum. Ignition, Afterburner and Acceleration look for demand picking up fast. Every buy passes a rug check first: if the creator can pull the liquidity, the coin is skipped.</p></div>
-  <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h6v6"/></svg></div><h3>Intelligence</h3><p>Established coins with history. Regime Shift watches for a change in how a coin is trading and enters when the shift is confirmed, with a trailing exit.</p></div>
-  <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M14 20c0-2 1.5-4 4-4s4 1.5 4 4"/></svg></div><h3>Wallet Copy</h3><p>Follow wallets you choose. Add them by hand, or pick from the built-in wallet finder. Buys are filtered for size, chase and route cost before they are copied.</p></div>
- </div>
- <div class="grid g3">
-  <div class="card"><h3>Dev Snipe</h3><p>Paste in the deployer wallets you trust. When one of them launches a new coin, Quant Pro buys at launch.</p></div>
-  <div class="card"><h3>Discovery</h3><p>See what every engine is looking at right now: the coins, why they qualify, and what each engine decided.</p></div>
-  <div class="card"><h3>Risk &amp; limits</h3><p>Buy size, max open positions, daily loss limit, slippage and per-engine exits, all set with simple toggles.</p></div>
- </div>
+<style>
+#features{background:linear-gradient(var(--deep),#150a29 50%,var(--deep))}
+.head{display:grid;gap:12px;margin-bottom:34px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:4px 4px 12px}
+.tab{flex:none;min-height:48px;padding:0 20px;font-size:17px;color:var(--mut);background:#0b0615;border:1px solid var(--line);cursor:pointer;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+@media(min-width:1000px){.tabs{flex-wrap:wrap;overflow:visible}.tab{padding:0 17px;font-size:16px}}.tab:hover{color:var(--ink)}.tab[aria-selected=true]{background:var(--cy);color:#04191a;border-color:var(--cy)}
+.pane{display:grid;grid-template-columns:.85fr 1.15fr;border:1px solid var(--line);background:#0b0615;min-height:560px;position:relative}
+.pane[hidden]{display:none}.pane:not([hidden]){animation:in .35s ease-out}@keyframes in{from{opacity:.2;transform:translateY(8px)}}
+.pane::before,.pane::after{content:"";position:absolute;width:26px;height:26px;border:solid var(--cy);pointer-events:none}.pane::before{top:-1px;left:-1px;border-width:3px 0 0 3px}.pane::after{right:-1px;bottom:-1px;border-width:0 3px 3px 0}
+.tx{padding:clamp(24px,3.6vw,52px);align-self:center}.tx p{margin-top:16px}.tx ul{list-style:none;padding:0;margin-top:22px;display:grid;gap:12px}.tx li{padding-left:24px;position:relative;color:var(--mut)}.tx li b{color:var(--ink)}.tx li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;background:var(--cy);transform:rotate(45deg)}
+.vz{position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#3b1670,#130926 68%);min-height:360px;padding:clamp(18px,3vw,36px)}
+.vz canvas{position:absolute;inset:0;width:100%;height:100%}.note{position:absolute;left:16px;bottom:10px;right:16px;font-size:13px;color:var(--mut);text-align:center;max-width:none}
+.scr{border:1px solid #6b3fa8;box-shadow:0 24px 70px #000b;border-radius:22px}.phone{max-height:500px;width:auto}.vz:has(.note){padding-bottom:52px}
+@media(max-width:820px){.pane{grid-template-columns:1fr;min-height:0}.vz{order:-1}}
+</style>
+<section id="features"><div class="w"><div class="head"><h2>Everything packed inside</h2><p>Pick a feature and take a look.</p></div>
+<div class="tabs" role="tablist" aria-label="Features" id="tabs"></div>
+<div class="pane" id="p-strategies"><div class="tx"><h3>37 strategies, ready to run</h3><p>Dip buys, breakouts, momentum runs and second waves come loaded and tuned. Flip each one on or off.</p><ul><li><b>Put through the grinder.</b> The Brain has studied 28,539 paper trades and 1,173 real ones from the last 14 days.</li><li><b>Honest scorecards.</b> Every strategy shows its wins, losses and paper results.</li><li><b>New ones fight for a spot.</b> If a newcomer beats a live strategy, it can take its place.</li></ul></div><div class="vz"><img class="scr" src="strategies.jpg" width="1000" height="975" alt="Live Strategies page with 16 strategies buying"></div></div>
+<div class="pane" id="p-builder" hidden><div class="tx"><h3>Build your own strategy</h3><p>Got an idea? Build it in minutes. No code, only taps.</p><ul><li><b>Pick a coin size</b> and the bot sends it to the right engine.</li><li><b>Stack your filters.</b> There are 55, including volume, holders, dev buy and coin age.</li><li><b>Set your exits,</b> with a stop loss, take profit, trailing stop and profit lock.</li><li><b>Test it on past data,</b> then run it on paper or go live.</li></ul></div><div class="vz"><img class="scr phone" src="builder.jpg" width="760" height="1288" loading="lazy" alt="The Build a strategy screen with coin size, filters and exit settings"></div></div>
+<div class="pane" id="p-brain" hidden><div class="tx"><h3>A brain that never stops grading</h3><p>It studies the bot's own trades every 6 hours and keeps score on every strategy.</p><ul><li><b>Rests the cold ones.</b> A strategy on a losing streak sits out for 30 minutes.</li><li><b>Benches repeat losers.</b> Three rests in a row without making money, and it's back on paper until it earns its spot.</li><li><b>Invents its own.</b> The Forge has created 103 strategies on paper so far. 102 weren't good enough and got cut.</li><li><b>Reads the room.</b> It tracks market heat, confidence and fear.</li></ul></div><div class="vz" id="v-brain"><canvas id="brainc" role="img" aria-label="A glowing brain made of particles, one color for each engine"></canvas><p class="note">Drag to spin it. One color for each engine.</p></div></div>
+<style>
+.radar{width:min(400px,86%);aspect-ratio:1;border-radius:50%;position:relative;border:2px solid var(--cy);background:repeating-radial-gradient(circle,transparent 0 48px,#1fe9f040 49px 50px),#071318;overflow:hidden}.radar::before{content:"";position:absolute;inset:0;background:conic-gradient(#1fe9f099,transparent 25%);animation:spin 4s linear infinite reverse}@keyframes spin{to{transform:rotate(-360deg)}}
+.blip{position:absolute;z-index:1;font-style:normal;width:14px;height:14px;border-radius:50%;background:var(--cy);animation:pulse 4s infinite}.blip.hit{background:var(--gr);width:22px;height:22px;box-shadow:0 0 0 10px #36f59a33}.blip span{position:absolute;left:28px;top:-3px;white-space:nowrap;font-weight:700;color:#fff;font-size:15px}.blip.hit{animation:none}@keyframes pulse{0%,100%{opacity:1}60%{opacity:.35}}
+</style>
+<div class="pane" id="p-devsnipe" hidden><div class="tx"><h3>Follow your favorite deployer</h3><p>Paste in a dev's wallet. When they launch a new coin on pump.fun, the Sniper goes after it at launch.</p><ul><li><b>Track up to 200 devs</b> with your own nicknames.</li><li><b>Burned once, blocked.</b> If a dev's coin dumps 20% within a minute of your buy, the bot blacklists them.</li><li><b>Your exits still apply</b> to every snipe.</li></ul></div><div class="vz"><div class="radar" role="img" aria-label="Radar picking up a new launch from a followed developer"><i class="blip" style="left:24%;top:30%"></i><i class="blip" style="left:68%;top:22%;animation-delay:1s"></i><i class="blip" style="left:30%;top:72%;animation-delay:2s"></i><i class="blip hit" style="left:52%;top:58%"><span>Your dev launched</span></i></div></div></div>
+<style>.flow{width:100%;max-width:560px}.flow path{fill:none;stroke:var(--cp);stroke-width:3;stroke-dasharray:8 10;animation:go 1.2s linear infinite}@keyframes go{to{stroke-dashoffset:-36}}.flow text{fill:var(--ink);font:700 17px Inter,sans-serif;text-anchor:middle}.flow .n{fill:#1c1032;stroke:var(--cp);stroke-width:2}</style>
+<div class="pane" id="p-copy" hidden><div class="tx"><h3>Copy the wallets you trust</h3><p>See someone trading well? Add their wallet and the bot follows their buys.</p><ul><li><b>You pick who.</b> Add or drop wallets any time.</li><li><b>No blind chasing.</b> If the price already ran too far, it skips the buy.</li><li><b>Your size, your stops.</b> You follow their buys with your own risk settings.</li></ul></div><div class="vz"><svg class="flow" viewBox="0 0 560 380" role="img" aria-label="Three wallets feed into a check, then into your bot"><path d="M130 70C230 70 220 190 270 190M130 190H270M130 310C230 310 220 190 270 190M370 190H430"/><g class="n"><rect x="10" y="40" width="130" height="60" rx="8"/><rect x="10" y="160" width="130" height="60" rx="8"/><rect x="10" y="280" width="130" height="60" rx="8"/><rect x="250" y="145" width="125" height="90" rx="8"/><rect x="425" y="145" width="125" height="90" rx="8"/></g><text x="75" y="76">Wallet 1</text><text x="75" y="196">Wallet 2</text><text x="75" y="316">Wallet 3</text><text x="312" y="186">Price and</text><text x="312" y="208">size check</text><text x="488" y="196">Your bot</text></svg></div></div>
+<style>
+.desk{position:relative;z-index:2;width:100%;display:grid;gap:12px}.desk canvas{position:static;height:260px;background:#080411;border:1px solid var(--line)}.dr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.dr button{flex:1;min-height:48px;border:0;font:700 17px "Chakra Petch",sans-serif;cursor:pointer;color:#06140d;background:var(--gr)}.dr .s{background:var(--rd);color:#1d0208}.dr .c{background:#2b1a48;color:var(--ink)}.dr button:disabled{opacity:.35;cursor:default}.pnl{font:700 30px "Chakra Petch",sans-serif;font-variant-numeric:tabular-nums;margin-left:auto}.desk label{font-size:15px;color:var(--mut);display:flex;gap:10px;align-items:center;flex:1 1 100%}.desk input{flex:1;accent-color:var(--cy);height:30px}.desk small{font-size:13px;color:var(--mut)}
+</style>
+<div class="pane" id="p-perps" hidden><div class="tx"><h3>Practice longs and shorts</h3><p>The Perp Desk gives you $5,000 in paper money and real market prices, so you can learn leverage without paying for the lesson.</p><ul><li><b>Five markets:</b> BTC, ETH, SOL, HYPE and ZEC.</li><li><b>Up to 5x leverage,</b> with fees and liquidations built in.</li><li><b>Watch bots trade too.</b> Its own strategies run on paper right beside yours.</li></ul><p>Paper only. It never touches your wallet.</p></div><div class="vz"><div class="desk"><div class="dr"><b>Try it</b><span class="pnl" id="pnl">$0.00</span></div><canvas id="perp" role="img" aria-label="Moving candle chart with made-up prices"></canvas><label>Leverage <input type="range" id="lev" min="1" max="5" value="3"><b id="levt">3x</b></label><div class="dr"><button id="lo">Long</button><button id="sh" class="s">Short</button><button id="cl" class="c" disabled>Close</button></div><small id="pmsg">Demo with made-up prices. Each trade uses $100 of pretend margin.</small></div></div></div>
+<div class="pane" id="p-rugs" hidden><div class="tx"><h3>It says no a lot. That's the point.</h3><p>Before a buy, the bot checks the coin. If something looks off, it skips and tells you why.</p><ul><li><b>Can the pool be pulled?</b> Degen and Intelligence skip pools that fail the check.</li><li><b>Did the dev grab too much?</b> Skip.</li><li><b>Do a few wallets hold most of it?</b> Skip.</li></ul><p>No check catches every rug, but it beats buying blind.</p></div><div class="vz"><img class="scr" src="feed.jpg" width="1000" height="664" loading="lazy" alt="Trade feed with skipped coins and the reasons, a winning trade and a stop loss"><p class="note">Real trade feed. It shows wins, losses and skips.</p></div></div>
+<style>.sw{width:100%;max-width:470px;display:grid;gap:20px;text-align:center}.gridd{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}.gridd i{aspect-ratio:1;background:#2b1a48;border:1px solid #6b3fa8;transition:.35s}.gridd i.x{background:var(--gr);border-color:var(--gr);transform:scale(.45) rotate(45deg)}.sw b{font:700 44px/1 "Chakra Petch",sans-serif;color:var(--gr);font-variant-numeric:tabular-nums}</style>
+<div class="pane" id="p-sweeper" hidden><div class="tx"><h3>Gets your locked SOL back</h3><p>Every new coin you buy opens a small account on Solana, and that account holds a deposit of about 0.002 SOL. Most people forget it's there.</p><ul><li><b>The sweeper closes empty accounts</b> after you've sold.</li><li><b>The deposit returns to your wallet.</b></li><li><b>It adds up.</b> 100 empty accounts is about 0.2 SOL.</li></ul></div><div class="vz"><div class="sw"><div><b id="swn">0.000 SOL</b><p style="margin:8px auto 0">back in the wallet</p></div><div class="gridd" id="swg" role="img" aria-label="Empty accounts being closed one by one"></div></div><p class="note">Example: each square is one empty account.</p></div></div>
+<div class="pane" id="p-report" hidden><div class="tx"><h3>A report card every day</h3><p>See how the day went in one look, down to each engine and strategy.</p><ul><li><b>A letter grade</b> for the whole day.</li><li><b>Engine by engine.</b> You see who carried and who didn't.</li><li><b>Compare days</b> and look back any time.</li></ul></div><div class="vz"><img class="scr phone" src="report.jpg" width="760" height="1264" loading="lazy" alt="Report card for December 24 with a B grade, two engines up and two engines down"><p class="note">One good day, December 24. The day before lost money.</p></div></div>
 </div></section>
 
-<section id="how"><div class="wrap">
- <div class="kicker">How it works</div>
- <h2>Up and running in about 10 minutes</h2>
- <div class="grid g4 steps">
-  <div class="card step"><h3>Download &amp; unzip</h3><p>Download Quant Pro Paper below and unzip it to a folder, for example <code>C:\Quant Pro</code>.</p></div>
-  <div class="card step"><h3>Start it</h3><p>Double-click <code>Start Quant Pro.bat</code>. The first start installs what it needs; the dashboard then opens in its own window.</p></div>
-  <div class="card step"><h3>Add a free key</h3><p>Paste a free <a href="https://dashboard.helius.dev" target="_blank" rel="noopener">Helius</a> key in Settings. Jupiter and Birdeye keys are optional and free too. Sign-up links are inside the app.</p></div>
-  <div class="card step"><h3>Watch it trade</h3><p>Leave it running. Paper trades and results per strategy show up on the Paper Trading page, and Discovery shows what each engine is watching.</p></div>
- </div>
- <p class="fine" style="margin-top:18px">Needs Windows 10 or 11 and <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js 20+</a> (free; or run <code>winget install OpenJS.NodeJS.LTS</code>). The bot only runs while your PC is on.</p>
-</div></section>
+<style>
+.eng{display:grid;grid-template-columns:repeat(4,1fr)}.eng article{padding:clamp(28px,3vw,48px) clamp(18px,2.2vw,34px) 40px;background:var(--c);color:#0b0415;display:grid;gap:12px;align-content:start}.eng p{color:#0b0415}.eng h3{font-size:clamp(26px,2.7vw,40px)}.eng svg{width:72px;height:72px;stroke:#0b0415;fill:none;stroke-width:2}
+@media(max-width:1000px){.eng{grid-template-columns:1fr 1fr}}@media(max-width:560px){.eng{grid-template-columns:1fr}.eng article{grid-template-columns:72px 1fr;column-gap:18px}.eng p{grid-column:1/-1}.eng h3{align-self:center}}
+</style>
+<section id="engines" style="padding-bottom:0"><div class="w head"><h2>Four engines, each with its own prey</h2><p>Run one or run all four. Each has its own buy size and exits.</p></div>
+<div class="eng"><article style="--c:var(--sn)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg><h3>Sniper</h3><p>Brand-new pump.fun launches. It gets in early or waits for the bounce after the first dump.</p></article><article style="--c:var(--dg)"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 2 4-4z"/></svg><h3>Degen</h3><p>Low to mid caps with heavy volume. This one chases the moves everybody's about to talk about.</p></article><article style="--c:var(--it)"><svg viewBox="0 0 24 24"><path d="M5 7v11M12 3v12M19 8v12"/><path d="M3 10h4v5H3zM10 6h4v6h-4zM17 11h4v6h-4z"/></svg><h3>Intelligence</h3><p>Bigger, older coins. It reads candles and money flow like a chart trader.</p></article><article style="--c:var(--cp)"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><circle cx="17" cy="10" r="3"/><path d="M2 21c0-5 3-7 7-7s7 2 7 7M17 15c3 0 5 2 5 5"/></svg><h3>Copy</h3><p>Follows wallets you choose, using your own size and stops.</p></article></div></section>
 
-<section id="safety" class="trust"><div class="wrap">
- <div class="kicker">Safety &amp; trust</div>
- <h2>Built so you don't have to take our word for it</h2>
- <p class="sub">Downloading a trading bot should make you careful. Here is exactly what Quant Pro Paper does and doesn't do.</p>
- <div class="grid g3">
-  <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>No wallet, no private key</h3><p>The paper version has no way to import a wallet or sign a transaction. It cannot move funds, because it never has access to any.</p></div>
-  <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Runs only on your PC</h3><p>No cloud account and no login. Your settings, keys and results are saved in the app's folder on your computer. Delete the folder and it's gone.</p></div>
-  <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><path d="M3 3l18 18"/></svg></div><h3>No tracking</h3><p>Quant Pro doesn't send anything back to us: no analytics, no usage data, no phoning home. It only talks to the market-data services listed below.</p></div>
- </div>
+<style>
+.keys{background:#0d0719}.keys .w{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(28px,5vw,80px);align-items:center}.keys dl{display:grid;gap:22px}.keys dt{font:700 21px "Chakra Petch",sans-serif}.keys dd{margin:4px 0 0;color:var(--mut)}@media(max-width:820px){.keys .w{grid-template-columns:1fr}}
+.cost{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}.cost div{background:var(--panel);border:1px solid var(--line);padding:26px}.cost h3{font-size:26px}.cost .big{font-size:34px;margin:14px 0 4px}.cost p+p{margin-top:10px}.cost small{font-size:14px;color:var(--cy);font-weight:600}@media(max-width:820px){.cost{grid-template-columns:1fr}}
+</style>
+<section class="keys"><div class="w"><h2>Your PC, your wallet, your rules</h2><dl><div><dt>It lives on your computer</dt><dd>No cloud account. Your wallet key and settings stay in the app's own folder.</dd></div><div><dt>Real trading starts off</dt><dd>Nothing gets spent until you add a wallet and flip the switch yourself.</dd></div><div><dt>We'll never ask for your key</dt><dd>If anyone messages you for a private key, they're a scammer.</dd></div></dl></div></section>
 
- <div class="card" style="margin-top:18px">
-  <h3>Every service the app connects to</h3>
-  <table>
-   <tr><th>Service</th><th>Why</th></tr>
-   <tr><td>Solana network (Helius, or a public RPC)</td><td>Reads prices, pools and new launches. Your free Helius key goes here.</td></tr>
-   <tr><td>Jupiter</td><td>Swap quotes and token stats, so paper trades use realistic prices and fees.</td></tr>
-   <tr><td>PumpPortal</td><td>Live feed of new pump.fun launches and trades (optional key).</td></tr>
-   <tr><td>Birdeye, GeckoTerminal, DexScreener, DexPaprika, Raydium</td><td>Price history, candles and pool data.</td></tr>
-   <tr><td>Kraken, Coinbase, CoinGecko</td><td>SOL/USD price for the chart and USD values.</td></tr>
-   <tr><td>alternative.me, Reddit (public RSS)</td><td>Market mood: the Fear &amp; Greed index and Solana community headlines.</td></tr>
-  </table>
- </div>
+<section id="costs"><div class="w"><h2>What it costs to run</h2><p style="margin-top:12px">The bot needs live market data from other companies. You make your own accounts and pay them directly.</p>
+<div class="cost"><div><h3>Helius</h3><small>Required. Connects the bot to Solana.</small><p class="big" style="color:var(--ink)">Free or $49 a month</p><p>Free lasts about 2 to 5 days of nonstop running each month. $49 lasts about 3 weeks to a month.</p></div><div><h3>Jupiter</h3><small>Recommended. Swap prices and routes.</small><p class="big" style="color:var(--ink)">Free</p><p>The free plan is enough to start.</p></div><div><h3>Birdeye</h3><small>Optional. More coins and faster charts.</small><p class="big" style="color:var(--ink)">Free or $39 a month</p><p>The free plan runs out quickly. Skip it and the bot uses GeckoTerminal, which is free but slower to fill in.</p></div></div>
+<p style="font-size:14px;margin-top:16px">Prices checked December 29, 2026. Running times are our estimates and change with the market.</p></div></section>
 
- <div id="download" class="verify">
-  <div class="card">
-   <h3>Check your download is genuine</h3>
-   <p>After downloading, open PowerShell in your Downloads folder and run:</p>
-   <p class="hash mono" style="margin-top:10px">Get-FileHash <span data-file>QuantPro-Paper.zip</span> -Algorithm SHA256</p>
-   <p style="margin-top:12px">The result must match this exactly:</p>
-   <p class="hash mono" style="margin-top:8px" data-sha>Published with each release</p>
-   <p style="margin-top:12px" data-vt-wrap>You can also see an independent virus scan of the exact file on <a data-vt href="https://www.virustotal.com" target="_blank" rel="noopener">VirusTotal</a>.</p>
-  </div>
-  <div class="card">
-   <h3>Why Windows may warn you</h3>
-   <p>Windows shows "Windows protected your PC" or blocks files from new apps that haven't bought a code-signing certificate yet. That warning is about how new the app is, not about anything found in it.</p>
-   <ul>
-    <li>Check the SHA-256 above first.</li>
-    <li>Then right-click the zip → Properties → tick <b>Unblock</b> → OK, and unzip.</li>
-    <li>If you're unsure, don't run it. Ask us first. That's the right instinct.</li>
-   </ul>
-   <div class="cta" style="margin:20px 0 0"><a class="btn btn-main" data-download href="#download"><span data-dl-label>Download Quant Pro Paper</span></a></div>
-   <p class="fine" data-dl-meta>Windows 10/11 · free · no account needed</p>
-  </div>
- </div>
-</div></section>
+<style>
+.ver{display:grid;grid-template-columns:1fr 1fr}.ver>div{padding:clamp(40px,6vw,84px) clamp(20px,6vw,90px)}.ver .a{background:#1a0d30}.ver .b{background:var(--vio);color:#0b0415}.ver .b p,.ver .b li{color:#0b0415}.ver .big{font-size:clamp(52px,7vw,96px);margin:14px 0;color:inherit}.ver ul{padding-left:20px;display:grid;gap:8px;color:var(--mut)}.ver em{font-style:normal;font-weight:700;font-size:15px}@media(max-width:700px){.ver{grid-template-columns:1fr}}
+</style>
+<div class="ver" id="versions"><div class="a"><em>Available now, v1.2.2</em><h2>Quant Pro Paper</h2><p class="big" style="color:var(--ink)">Free</p><ul><li>Pretend trades on live market data</li><li>All four engines and Dev Snipe</li><li>No wallet, so it can't spend a thing</li><li>A bigger version, with more of the features above, is on the way</li></ul><p style="margin:26px 0 12px"><a class="btn hot" href="https://github.com/taterman92/Quant-Pro/releases/download/V1.2.2/QuantPro-Paper-1.2.2.zip">Download for Windows</a></p><p style="font-size:14px">Needs Windows 10 or 11 and <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js 20+</a>. <a href="#verify">Check your download</a>.</p></div><div class="b"><em>Coming soon</em><h2>Quant Pro Live</h2><p class="big">$300</p><p style="margin:-8px 0 16px;font-weight:700">One time, or hold 1,000,000 Quant Pro access tokens.</p><ul><li>No subscription, and every update is free</li><li>Trades from your own wallet</li><li>All four engines, the builder and the Brain</li><li>No refunds, so try Paper first</li></ul></div></div>
+<style>.fol{background:var(--cy);color:#04191a}.fol .w{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;padding-block:38px}.fol p{color:#04191a;margin-top:6px}.fol .btn{background:#04191a;border-color:#04191a;color:#fff}</style>
+<div class="fol"><div class="w"><div><h3>Be there when the doors open</h3><p>Follow on X for launch news, new features and how the bot is really doing.</p></div><a class="btn" href="https://x.com/BehemothRapsody" target="_blank" rel="noopener">Follow @BehemothRapsody</a></div></div>
 
-<section id="pricing" class="plans"><div class="wrap">
- <div class="kicker">Pricing</div>
- <h2>Try everything on paper, free</h2>
- <p class="sub">Paper and Live are separate downloads. The free paper version can't trade: it has no wallet and no way to sign a transaction. Live is a separate app you buy once.</p>
- <div class="grid g2">
-  <div class="card featured">
-   <span class="tag">AVAILABLE NOW</span>
-   <h3 style="font-size:22px;margin-top:12px">Quant Pro Paper</h3>
-   <div class="price">Free</div>
-   <ul>
-    <li>All four engines, Dev Snipe and Discovery</li>
-    <li>Simulated trades on live market data</li>
-    <li>Full settings, risk limits and exit controls</li>
-    <li>Runs on your own PC with free API keys</li>
-    <li class="no">No wallet, no real trades</li>
-   </ul>
-   <a class="btn btn-main" data-download href="#download"><span data-dl-label>Download Quant Pro Paper</span></a>
-  </div>
-  <div class="card">
-   <span class="tag soon">COMING SOON</span>
-   <h3 style="font-size:22px;margin-top:12px">Quant Pro Live</h3>
-   <div class="price">One-time license</div>
-   <ul>
-    <li>Everything in Paper</li>
-    <li>Real trading from your own wallet (your keys stay on your PC)</li>
-    <li>Deposit / withdraw with QR code</li>
-    <li>Your Paper settings carry over</li>
-   </ul>
-   <p class="fine" style="margin-bottom:10px">Get notified when Live opens:</p>
-   <form class="wl" data-waitlist method="POST" action="https://formsubmit.co/taterman2025@gmail.com">
-    <input type="hidden" name="_subject" value="Quant Pro Live — New waitlist signup">
-    <input type="hidden" name="_template" value="table">
-    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <input type="email" name="email" required placeholder="you@email.com" aria-label="Email address">
-    <button class="btn btn-ghost" type="submit">Notify me</button>
-   </form>
-   <p class="fine" data-wl-msg style="margin-top:8px">Your email will be sent to our waitlist inbox using FormSubmit. You’ll only be contacted about the Quant Pro Live launch.</p>
-  </div>
- </div>
-</div></section>
-
-<section id="faq"><div class="wrap">
- <div class="kicker">FAQ</div>
- <h2>Questions</h2>
- <details><summary>Is the paper version really free?</summary><p>Yes. No account, no card, no trial timer. The API keys it uses (Helius, Jupiter, Birdeye) have free plans, and the app stays within them.</p></details>
- <details><summary>Can the paper version lose my money?</summary><p>No. It has no wallet and can't send transactions. Every trade is simulated against live prices, including estimated fees and slippage.</p></details>
- <details><summary>Will paper results match real trading?</summary><p>Not exactly. Real trades face delays, failed transactions and price impact that a simulation can only estimate. Paper results are a way to see how the bot behaves, not a forecast of profits.</p></details>
- <details><summary>What do you collect about me?</summary><p>Nothing from the app. If you join the Live waitlist we store your email address only to tell you when Live is available, and you can ask us to delete it at any time.</p></details>
- <details><summary>Why does it need Node.js?</summary><p>Quant Pro runs on Node.js, a free and widely used runtime. A one-click installer that includes everything is planned.</p></details>
- <details><summary>Does it run when my PC is off or asleep?</summary><p>No. It runs only while your computer is on and the app is open. You can tell Windows to stay awake while it runs from the app's settings.</p></details>
- <details><summary>Something isn't working. What do I do?</summary>
-  <ul>
-   <li><b>"npm is not recognized":</b> install Node.js (link above), then open a new window.</li>
-   <li><b>Smart App Control blocked a file:</b> delete the folder, Unblock the zip (see "Why Windows may warn you") and unzip again.</li>
-   <li><b>Blank window after a restart:</b> wait 20 seconds and press F5.</li>
-   <li><b>Need help or want to report a bug?</b> Message <a href="https://x.com/BehemothRapsody" target="_blank" rel="noopener noreferrer">@BehemothRapsody on X</a>. Do not share API keys or private information publicly.</li>
-  </ul>
- </details>
-</div></section>
-
-<section><div class="wrap">
- <div class="risk"><b>Risk notice.</b> Quant Pro is software, not financial advice, and it is not a recommendation to buy or sell anything. Memecoins are extremely volatile and many go to zero; rug pulls and scams are common. Paper results are simulated and don't guarantee real results. If you later trade real funds, only use money you can afford to lose entirely. You're responsible for your settings, your keys and your trades, and for following the laws where you live.</div>
-</div></section>
-
-<footer><div class="wrap">
- <span>© <span data-year>2026</span> Quant Pro</span>
- <div class="links"><a href="#safety">Safety</a><a href="#faq">FAQ</a><a href="https://x.com/BehemothRapsody" target="_blank" rel="noopener noreferrer">Support on X</a><a href="#top">Back to top</a></div>
-</div></footer>
+<style>
+.help .w{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(24px,5vw,80px);align-items:start}details{border-bottom:1px solid var(--line)}summary{cursor:pointer;list-style:none;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:700;font-size:18px}summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--cy);font-size:28px;font-weight:400}details[open] summary::after{content:"\2212"}details p,details ul{color:var(--mut);padding-bottom:20px}details ul{padding-left:20px;display:grid;gap:6px}details b{color:var(--ink)}@media(max-width:820px){.help .w{grid-template-columns:1fr}}
+.risk{background:#2a0a17;padding:36px 0}.risk p{max-width:100ch;color:#f3cdd6;font-size:15px}footer{padding:30px 0 44px;color:var(--mut);font-size:14px}
+</style>
+<section id="help" class="help"><div class="w"><div><h2>Never touched crypto? Start here</h2><p style="margin-top:14px">Plain answers, no jargon.</p></div><div>
+<details open><summary>What are SOL, a wallet and a private key?</summary><ul><li><b>SOL</b> is the money the bot trades with. You buy it with dollars on an exchange.</li><li><b>A wallet</b> holds your SOL. Its address is like an account number and is safe to share.</li><li><b>A private key</b> is like the only key to a safe. Anyone who has it can take everything. Never share it.</li></ul></details>
+<details><summary>How do I set it up?</summary><ul><li>Download Quant Pro and open it.</li><li>Make free accounts at <a href="https://dashboard.helius.dev" target="_blank" rel="noopener">dashboard.helius.dev</a> and <a href="https://portal.jup.ag" target="_blank" rel="noopener">portal.jup.ag</a>, and copy the API key from each. An API key is a password that lets the bot read market data.</li><li>Click the gear, paste both keys, save and restart.</li><li>Press START.</li></ul></details>
+<details><summary>Can I lose money?</summary><p>On Paper, no. On Live, yes, and you can lose all of it. Only use money you'd be fine losing.</p></details>
+<details><summary>What do the main buttons do?</summary><ul><li><b>START</b> lets the bot look for trades.</li><li><b>SLEEP</b> stops new real buys. Paper trading keeps going, so it still uses credits.</li><li><b>ALL KILL</b> is the emergency stop.</li><li><b>The power button</b> shuts off all scanning and trading, and uses no credits. Make sure you have no open trades first.</li></ul></details>
+<details><summary>Why isn't it buying?</summary><p>Quiet spells are normal. Check that the bot is started, your Helius key is saved and the engines are on. The feed shows why it skipped each coin.</p></details>
+<details><summary>Is a losing day normal?</summary><p>Yes. Losing trades, streaks and days all happen. Your daily loss limit stops new buys when you reach it.</p></details>
+<details><summary>Will Live match my Paper results?</summary><p>No. Real trades have delays, fees and failed transactions that a simulation can only estimate.</p></details>
+<details><summary>How does the access token work?</summary><ul><li>Hold 1,000,000 Quant Pro access tokens in your wallet and Quant Pro Live is unlocked. You need to keep holding them to keep access.</li><li>The token is a key to the software. It isn't an investment, and we make no promises about its price.</li><li><b>It hasn't launched yet.</b> The official address will be posted here and on our X. Until then, any "Quant Pro" token you see is fake.</li><li>Prefer to skip it? The $300 purchase gets you the same bot.</li></ul></details>
+<details id="verify"><summary>How do I install Paper and check it's the real file?</summary><ul><li>Only download it from this website. In PowerShell, run <code style="overflow-wrap:anywhere">Get-FileHash "$env:USERPROFILE\Downloads\QuantPro-Paper-1.2.2.zip"</code></li><li>The result must match <code style="overflow-wrap:anywhere">b4d56ff1d039bf94c4ee0ca6b8ab53b18aaea66c1d2cca16ffba20c12c5a23b3</code>. If it doesn't, don't run it.</li><li>You can also see the <a href="https://www.virustotal.com/gui/file/b4d56ff1d039bf94c4ee0ca6b8ab53b18aaea66c1d2cca16ffba20c12c5a23b3/detection" target="_blank" rel="noopener">VirusTotal scan</a> of that exact file.</li><li>Unzip it to a folder and double-click <b>Start Quant Pro.bat</b>.</li><li>Windows may warn you because the app isn't code-signed yet.</li></ul></details>
+<details><summary>Something's broken. Who do I ask?</summary><p>Message <a href="https://x.com/BehemothRapsody" target="_blank" rel="noopener">@BehemothRapsody on X</a>. Never share your API keys or private key with anyone, including us.</p></details>
+<details><summary>What computer do I need?</summary><p>A Windows 10 or 11 PC that stays on and online. If it sleeps, nobody is watching your open trades.</p></details>
+<details><summary>My credits ran out. Now what?</summary><p>Wait for your plan to reset or move up a plan. To make them last, hit the power button when you're not using the bot. That stops all credit use. SLEEP doesn't, because paper trading keeps running. Let any open trades sell first, since nothing watches them while the power is off.</p></details>
+</div></div></section>
+<div class="risk"><div class="w"><p><b>Read this before you trade.</b> Quant Pro is a software tool made for fun and entertainment on Solana memecoins. We promise no profits and no returns, from the bot or the access token, and you could lose everything you put in. It isn't financial advice, and it isn't proven to make money. Many memecoins go to zero. Screenshots show single moments, not typical results. You're responsible for your settings, your keys, your trades and the laws where you live.</p></div></div>
+<footer><div class="w">© 2026 Quant Pro. Find us on X at <a href="https://x.com/BehemothRapsody" target="_blank" rel="noopener">@BehemothRapsody</a>.</div></footer>
 
 <script>
-/* ---- Fill these in when the release is published (everything else updates by itself) ---- */
-const SITE={
- downloadUrl:"https://github.com/taterman92/Quant-Pro/releases/download/V1.2.2/QuantPro-Paper-1.2.2.zip",      // official GitHub Release asset
- fileName:"QuantPro-Paper-1.2.2.zip",
- version:"1.2.2",
- sizeMb:"1.1",
- sha256:"b4d56ff1d039bf94c4ee0ca6b8ab53b18aaea66c1d2cca16ffba20c12c5a23b3",
- virusTotalUrl:"https://www.virustotal.com/gui/file/b4d56ff1d039bf94c4ee0ca6b8ab53b18aaea66c1d2cca16ffba20c12c5a23b3/detection",    // VirusTotal result for exact published asset
- waitlistAction:""    // legacy setting; live signup uses the form action above
-};
-document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
-const ready=!!SITE.downloadUrl;
-document.querySelectorAll('[data-download]').forEach(a=>{
- if(ready){a.href=SITE.downloadUrl;a.setAttribute('download','');}
- else if(a.classList.contains('nav-dl')){a.href='#download';}
- else{a.setAttribute('aria-disabled','true');a.removeAttribute('href');}
-});
-document.querySelectorAll('[data-dl-label]').forEach(e=>e.textContent=ready?'Download Quant Pro Paper':'Download opening soon');
-document.querySelectorAll('[data-dl-meta]').forEach(e=>e.textContent='Windows 10/11 · free · no account needed'+(SITE.version?' · v'+SITE.version:'')+(SITE.sizeMb?' · '+SITE.sizeMb+' MB':''));
-document.querySelectorAll('[data-file]').forEach(e=>e.textContent=SITE.fileName);
-if(SITE.sha256)document.querySelectorAll('[data-sha]').forEach(e=>e.textContent=SITE.sha256);
-if(SITE.virusTotalUrl)document.querySelectorAll('[data-vt]').forEach(e=>e.href=SITE.virusTotalUrl);
-else document.querySelectorAll('[data-vt-wrap]').forEach(e=>e.textContent='An independent VirusTotal scan of the exact file is linked here with each release.');
-
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fit=c=>{const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),W=Math.round(r.width*d),H=Math.round(r.height*d);if(c.width!==W||c.height!==H){c.width=W;c.height=H;}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,r.width,r.height);return [x,r.width,r.height];};
+// tabs
+const T=[['strategies','Strategies'],['builder','Build your own'],['brain','The Brain'],['devsnipe','Dev Snipe'],['copy','Copy'],['perps','Perp Desk'],['rugs','Rug checks'],['sweeper','Auto sweeper'],['report','Report card']];let cur='strategies';
+$('tabs').innerHTML=T.map(([k,n])=>`<button class="tab" role="tab" id="t-${k}" aria-controls="p-${k}">${n}</button>`).join('');
+const pick=(k,focus)=>{cur=k;for(const [q] of T){const on=q===k,t=$('t-'+q);t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;const p=$('p-'+q);p.hidden=!on;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','t-'+q);if(on){const b=$('tabs');b.scrollTo({left:t.offsetLeft-b.offsetLeft-20,behavior:still?'auto':'smooth'});if(focus)t.focus({preventScroll:true});}}if(k==='sweeper')sweep=0;if(still)draw(0);};
+let sweep=0;
+$('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)pick(t.id.slice(2));});
+$('tabs').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pick(T[(T.findIndex(x=>x[0]===cur)+d+T.length)%T.length][0],true);}});
+// Quantix reacts
+const L=[['love','You had me at second wave.'],['cash','I grade myself. Harshly.'],['happy','37 strategies. No coffee.'],['love','Check out the tabs below.'],['cash','Scanning for rugs. Always.']];let li=0,lt;
+const poke=()=>{const [e,s]=L[li++%L.length];$('bot').dataset.e=e;$('say').textContent=s;clearTimeout(lt);lt=setTimeout(()=>delete $('bot').dataset.e,2200);};
+const bs=$('bot').querySelector('svg');bs.onclick=poke;bs.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();poke();}};
+// floating candles behind the hero
+let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const C=Array.from({length:46},()=>({x:rnd(),y:rnd(),z:.3+rnd()*.9,g:rnd()>.45,h:14+rnd()*40,w:12+rnd()*26}));
+const sky=t=>{const [x,w,h]=fit($('sky'));for(const c of C){const y=((c.y-t*.000012*c.z)%1+1)%1*h,X=c.x*w,s=c.z;x.globalAlpha=(.16+.3*(s-.3))*(w>820?Math.min(1,Math.max(.12,(c.x-.3)*4)):.45);x.fillStyle=x.strokeStyle=c.g?'#36f59a':'#ff5f7e';x.lineWidth=2;x.beginPath();x.moveTo(X,y-c.w*s);x.lineTo(X,y+(c.h+c.w)*s);x.stroke();x.fillRect(X-6*s,y,12*s,c.h*s);}x.globalAlpha=1;};
+// particle brain
+const P=[];for(let i=0;i<9500;i++){const u=rnd()*2-1,a=rnd()*6.283,r=Math.sqrt(1-u*u);let X=r*Math.cos(a),Y=u,Z=r*Math.sin(a);const f=1+.055*Math.sin(9*X+4*Y)*Math.sin(8*Y+5*Z)+.035*Math.sin(17*Z+6*X);const gap=Math.min(1,.72+Math.abs(X)*1.6);const y=Y*(Y<0?.62:.84)*f*(Y>0?gap:1);P.push([X*.86*f+(X>0?.035:-.035),y,Z*1.16*f,Z>.25&&Y>-.25?'#1fe9f0':Y<-.3?'#ffc83d':Z<-.35?'#5aa9ff':'#ff5fa2',1+rnd()*1.7]);}
+for(let i=0;i<900;i++){const a=rnd()*6.283,u=rnd();P.push([Math.cos(a)*.13,-.5-u*.5,-.28+Math.sin(a)*.13-u*.12,'#b44cff',.8]);}
+let ry=.9,rx=.12,drag=null;const bc=$('brainc');bc.style.touchAction='pan-y';bc.style.cursor='grab';
+bc.onpointerdown=e=>{drag=[e.clientX,e.clientY];bc.setPointerCapture(e.pointerId);};bc.onpointermove=e=>{if(!drag)return;ry+=(e.clientX-drag[0])*.008;rx=Math.max(-.9,Math.min(.9,rx+(e.clientY-drag[1])*.005));drag=[e.clientX,e.clientY];if(still)brain(0);};bc.onpointerup=bc.onpointercancel=()=>drag=null;
+const brain=t=>{const [x,w,h]=fit(bc);if(!w)return;if(!drag&&!still)ry+=.0045;const S=Math.min(w,h*1.1)*.36,cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx);x.globalCompositeOperation='lighter';for(const p of P){const a=p[0]*cy+p[2]*sy,b=-p[0]*sy+p[2]*cy,yy=p[1]*cx-b*sx,z=p[1]*sx+b*cx,k=2.9/(2.9-z);x.globalAlpha=Math.max(.16,.5+z*.5);x.fillStyle=p[3];const s=p[4]*k;x.fillRect(w/2+a*S*k,h/2-14-yy*S*k,s,s);}
+if(!still){const k=Math.floor(t/90)%P.length;for(let i=0;i<5;i++){const p=P[(k*37+i*701)%P.length],a=p[0]*cy+p[2]*sy,b=-p[0]*sy+p[2]*cy,yy=p[1]*cx-b*sx,z=p[1]*sx+b*cx,q=2.9/(2.9-z);x.globalAlpha=.9;x.fillStyle='#fff';x.beginPath();x.arc(w/2+a*S*q,h/2-14-yy*S*q,2.6,0,7);x.fill();}}x.globalAlpha=1;x.globalCompositeOperation='source-over';};
+// perp practice demo
+let px=100,B=[],n=0,pos=null,lp=0;const step=()=>{px*=1+(Math.random()-.5)*.0042;const b=B.at(-1);if(!b||n++%14===0)B.push([px,px,px,px]);else{b[1]=Math.max(b[1],px);b[2]=Math.min(b[2],px);b[3]=px;}if(B.length>44)B.shift();};for(let i=0;i<616;i++)step();
+const money=v=>(v<0?'-$':'$')+Math.abs(v).toFixed(2),val=()=>pos?Math.max(-100,100*pos.l*pos.s*(px/pos.p-1)-100*pos.l*.0006):0;
+const setb=()=>{$('lo').disabled=$('sh').disabled=$('lev').disabled=!!pos;$('cl').disabled=!pos;};
+const open=s=>{pos={s,p:px,l:+$('lev').value};$('pmsg').textContent=`${s>0?'Long':'Short'} at ${px.toFixed(2)} with ${pos.l}x. You make money if the price goes ${s>0?'up':'down'}.`;setb();perp();};
+$('lo').onclick=()=>open(1);$('sh').onclick=()=>open(-1);$('cl').onclick=()=>{const v=val();$('pmsg').textContent=`Closed for ${money(v)} after fees. ${v>0?'Nice one.':'Good thing it was pretend.'}`;pos=null;setb();perp();};$('lev').oninput=e=>$('levt').textContent=e.target.value+'x';
+const perp=()=>{const [x,w,h]=fit($('perp'));if(!w)return;const hi=Math.max(...B.map(b=>b[1]),pos?pos.p:0),lo=Math.min(...B.map(b=>b[2]),pos?pos.p:1e9),Y=v=>14+(h-28)*(1-(v-lo)/(hi-lo||1)),c=(w-16)/44;B.forEach((b,i)=>{const X=8+i*c+c/2;x.strokeStyle=x.fillStyle=b[3]>=b[0]?'#36f59a':'#ff5f7e';x.lineWidth=1.5;x.beginPath();x.moveTo(X,Y(b[1]));x.lineTo(X,Y(b[2]));x.stroke();x.fillRect(X-c*.32,Math.min(Y(b[0]),Y(b[3])),c*.64,Math.max(2,Math.abs(Y(b[0])-Y(b[3]))));});if(pos){x.setLineDash([6,5]);x.strokeStyle='#1fe9f0';x.beginPath();x.moveTo(0,Y(pos.p));x.lineTo(w,Y(pos.p));x.stroke();x.setLineDash([]);x.fillStyle='#1fe9f0';x.font='600 13px Inter,sans-serif';x.fillText('Your entry',10,Y(pos.p)-6);}const v=val();$('pnl').textContent=pos?money(v):'$0.00';$('pnl').style.color=v>0?'#36f59a':v<0?'#ff5f7e':'';};
+// sweeper
+$('swg').innerHTML='<i></i>'.repeat(40);const sq=[...$('swg').children];const sw=()=>{const k=Math.min(40,Math.floor(sweep));sq.forEach((e,i)=>e.classList.toggle('x',i<k));$('swn').textContent=(k*.002).toFixed(3)+' SOL';sweep=still?40:sweep>52?0:sweep+.11;};
+// one loop; only what is on screen gets drawn
+const vis={top:true,features:false};const io=new IntersectionObserver(es=>es.forEach(e=>vis[e.target.id]=e.isIntersecting));io.observe($('top'));io.observe($('features'));
+const draw=t=>{if(vis.top)sky(t);if(vis.features||still){if(cur==='brain')brain(t);if(cur==='perps'){if(t-lp>110||still){step();lp=t;perp();}}if(cur==='sweeper')sw();}};
+const loop=t=>{draw(t);requestAnimationFrame(loop);};
+const h=()=>{const k=location.hash.slice(1);if(k==='verify')$('verify').open=true;if(T.some(x=>x[0]===k)){pick(k);$('features').scrollIntoView();}};
+pick('strategies');h();addEventListener('hashchange',h);
+if(still){draw(0);const ro=new ResizeObserver(()=>draw(0));ro.observe(document.body);setInterval(()=>{if(cur==='perps'){step();perp();}},400);}else requestAnimationFrame(loop);
+}
 </script>
 </body>
 </html>
